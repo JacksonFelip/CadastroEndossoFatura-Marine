@@ -1,0 +1,13 @@
+﻿{
+  "Name": "Mercadoria Processo",
+  "Type": "Element",
+  "Id": "1Scxx4gz9kusZuq5muCtVQ",
+  "Reference": "NefMq9glf0WhUVt8Loqx-Q/1Scxx4gz9kusZuq5muCtVQ",
+  "ParentRef": "NefMq9glf0WhUVt8Loqx-Q/T5U5bdperEWMRG84EiTKHg",
+  "Created": "2026-09-14T13:21:35.2172088Z",
+  "Updated": "2026-09-14T13:21:35.2172088Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.3.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.7.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

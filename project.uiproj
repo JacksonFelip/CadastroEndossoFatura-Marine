@@ -1,0 +1,6 @@
+{
+  "Name": "CadastroEndossoFaturaMarine",
+  "ProjectType": "Process",
+  "Description": "Automação Cadastrso de Faturas setor Maine",
+  "MainFile": "Main.xaml"
+}

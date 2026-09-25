@@ -1,0 +1,12 @@
+﻿{
+  "Name": "Chrome Quiver - Sistema para Corretora de Seg",
+  "Type": "App",
+  "Id": "gIRL1P23rEWlba_5vFgaKA",
+  "Reference": "NefMq9glf0WhUVt8Loqx-Q/gIRL1P23rEWlba_5vFgaKA",
+  "Created": "2026-09-14T13:21:33.5549126Z",
+  "Updated": "2026-09-14T13:21:33.5549126Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.3.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.7.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

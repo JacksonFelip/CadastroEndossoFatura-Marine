@@ -1,0 +1,13 @@
+﻿{
+  "Name": "Chrome Quiver - Sistema para Corretora de Seg",
+  "Type": "Screen",
+  "Id": "T5U5bdperEWMRG84EiTKHg",
+  "Reference": "NefMq9glf0WhUVt8Loqx-Q/T5U5bdperEWMRG84EiTKHg",
+  "ParentRef": "NefMq9glf0WhUVt8Loqx-Q/Bb4CNCKOE0GMAA7bYkPT1A",
+  "Created": "2026-09-14T13:21:34.0116307Z",
+  "Updated": "2026-09-14T13:21:34.0116307Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.3.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.7.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

@@ -1,0 +1,477 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="ExtracaoKitFairfax" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:sc="clr-namespace:System.Collections;assembly=System.Private.CoreLib" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:uasa="clr-namespace:UiPath.Activities.System.Arrays;assembly=UiPath.System.Activities" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:upap="clr-namespace:UiPath.PDF.Activities.PDF;assembly=UiPath.PDF.Activities" xmlns:upr="clr-namespace:UiPath.Platform.ResourceHandling;assembly=UiPath.Platform" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="erros" Type="OutArgument(scg:List(x:String))" />
+    <x:Property Name="sucesso" Type="OutArgument(x:Boolean)" />
+    <x:Property Name="dadosKit" Type="OutArgument(scg:Dictionary(x:String, x:Object))" />
+    <x:Property Name="listaArquivos" Type="InArgument(scg:List(x:String))" />
+  </x:Members>
+  <sap2010:ExpressionActivityEditor.ExpressionActivityEditor>C#</sap2010:ExpressionActivityEditor.ExpressionActivityEditor>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Numerics</x:String>
+      <x:String>UiPath.Activities.System.Arrays</x:String>
+      <x:String>UiPath.PDF.Activities.PDF</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.PDF.Activities</x:String>
+      <x:String>System.IO</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.CSharp</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ServiceModel.Activities</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>UiPath.PDF.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.AccessControl</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.DriveInfo</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.Watcher</AssemblyReference>
+      <AssemblyReference>System.IO.Packaging</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="ExtracaoKitFairfax" sap:VirtualizedContainerService.HintSize="1278,2964" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="debug" />
+      <Variable x:TypeArguments="x:String" Name="ramoPrincipal" />
+      <Variable x:TypeArguments="x:String" Name="modal" />
+      <Variable x:TypeArguments="x:Double" Name="valorTotalSeguradoDouble" />
+      <Variable x:TypeArguments="x:Double" Name="premioLiquidoDouble" />
+      <Variable x:TypeArguments="x:String" Name="iof" />
+      <Variable x:TypeArguments="x:String" Name="premioLiquido" />
+      <Variable x:TypeArguments="x:String" Name="vencimento" />
+      <Variable x:TypeArguments="x:String" Name="parcela" />
+      <Variable x:TypeArguments="x:String" Name="dataEmissao" />
+      <Variable x:TypeArguments="x:String" Name="vigenciaFim" />
+      <Variable x:TypeArguments="x:String" Name="vigenciaInicio" />
+      <Variable x:TypeArguments="x:String" Name="endosso" />
+      <Variable x:TypeArguments="x:String" Name="apoliceQuiver" />
+      <Variable x:TypeArguments="x:String" Name="apolice" />
+      <Variable x:TypeArguments="x:String" Name="textoPdf" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <Assign sap:VirtualizedContainerService.HintSize="524,57" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Boolean">
+          <CSharpReference x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpReference`1_1">sucesso</CSharpReference>
+        </OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Boolean">
+          <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_1">true</CSharpValue>
+        </InArgument>
+      </Assign.Value>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </Assign>
+    <Assign sap:VirtualizedContainerService.HintSize="524,57" sap2010:WorkflowViewState.IdRef="Assign_2">
+      <Assign.To>
+        <OutArgument x:TypeArguments="scg:List(x:String)">
+          <CSharpReference x:TypeArguments="scg:List(x:String)" sap2010:WorkflowViewState.IdRef="CSharpReference`1_2">erros</CSharpReference>
+        </OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="scg:List(x:String)">
+          <CSharpValue x:TypeArguments="scg:List(x:String)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_2">new List&lt;string&gt;()</CSharpValue>
+        </InArgument>
+      </Assign.Value>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </Assign>
+    <Assign sap:VirtualizedContainerService.HintSize="524,57" sap2010:WorkflowViewState.IdRef="Assign_3">
+      <Assign.To>
+        <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)">
+          <CSharpReference x:TypeArguments="scg:Dictionary(x:String, x:Object)" sap2010:WorkflowViewState.IdRef="CSharpReference`1_3">dadosKit</CSharpReference>
+        </OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)">
+          <CSharpValue x:TypeArguments="scg:Dictionary(x:String, x:Object)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_3">new Dictionary&lt;string, object&gt;()</CSharpValue>
+        </InArgument>
+      </Assign.Value>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </Assign>
+    <Assign sap:VirtualizedContainerService.HintSize="524,57" sap2010:WorkflowViewState.IdRef="Assign_4">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">
+          <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_4">textoPdf</CSharpReference>
+        </OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">
+          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_4">""</CSharpValue>
+        </InArgument>
+      </Assign.Value>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </Assign>
+    <Assign sap:VirtualizedContainerService.HintSize="524,57" sap2010:WorkflowViewState.IdRef="Assign_5">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Double">
+          <CSharpReference x:TypeArguments="x:Double" sap2010:WorkflowViewState.IdRef="CSharpReference`1_5">valorTotalSeguradoDouble</CSharpReference>
+        </OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Double">
+          <CSharpValue x:TypeArguments="x:Double" sap2010:WorkflowViewState.IdRef="CSharpValue`1_5">0.0</CSharpValue>
+        </InArgument>
+      </Assign.Value>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </Assign>
+    <Assign sap:VirtualizedContainerService.HintSize="524,175" sap2010:WorkflowViewState.IdRef="Assign_6">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Double">
+          <CSharpReference x:TypeArguments="x:Double" sap2010:WorkflowViewState.IdRef="CSharpReference`1_6">premioLiquidoDouble</CSharpReference>
+        </OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Double">
+          <CSharpValue x:TypeArguments="x:Double" sap2010:WorkflowViewState.IdRef="CSharpValue`1_6">0.0</CSharpValue>
+        </InArgument>
+      </Assign.Value>
+    </Assign>
+    <If sap:VirtualizedContainerService.HintSize="524,2481" sap2010:WorkflowViewState.IdRef="If_1">
+      <If.Condition>
+        <InArgument x:TypeArguments="x:Boolean">
+          <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_7">listaArquivos == null || listaArquivos.Count == 0</CSharpValue>
+        </InArgument>
+      </If.Condition>
+      <If.Then>
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="522,165" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Assign sap:VirtualizedContainerService.HintSize="488,57" sap2010:WorkflowViewState.IdRef="Assign_7">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Boolean">
+                <CSharpReference x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpReference`1_7">sucesso</CSharpReference>
+              </OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Boolean">
+                <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_8">false</CSharpValue>
+              </InArgument>
+            </Assign.Value>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </Assign>
+          <uasa:AppendItemToList x:TypeArguments="x:String" ItemIndex="{x:Null}" DisplayName="Append Item to List" sap:VirtualizedContainerService.HintSize="488,48" sap2010:WorkflowViewState.IdRef="AppendItemToList`1_1" ItemToAppend="Nenhum arquivo recebido">
+            <uasa:AppendItemToList.List>
+              <InArgument x:TypeArguments="scg:IList(x:String)">
+                <CSharpValue x:TypeArguments="scg:IList(x:String)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_9">erros</CSharpValue>
+              </InArgument>
+            </uasa:AppendItemToList.List>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </uasa:AppendItemToList>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="522,2154" sap2010:WorkflowViewState.IdRef="Sequence_3">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For Each arquivo" sap:VirtualizedContainerService.HintSize="488,2094" sap2010:WorkflowViewState.IdRef="ForEach`1_2">
+            <ui:ForEach.Body>
+              <ActivityAction x:TypeArguments="x:String">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="x:String" Name="arquivo" />
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="486,1972" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                  <Sequence.Variables>
+                    <Variable x:TypeArguments="x:String" Name="variable1" />
+                  </Sequence.Variables>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:ReadPDFText FileName="{x:Reference __ReferenceID0}" PreserveFormatting="{x:Null}" ResourceFile="{x:Null}" DisplayName="Read PDF Text" sap:VirtualizedContainerService.HintSize="452,124" sap2010:WorkflowViewState.IdRef="ReadPDFText_2" Range="All">
+                    <ui:ReadPDFText.Item>
+                      <upap:ItemArgument x:TypeArguments="upr:IResource" ResourceFile="{x:Null}">
+                        <upap:ItemArgument.FileName>
+                          <InArgument x:TypeArguments="x:String" x:Name="__ReferenceID0">
+                            <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_11">arquivo</CSharpValue>
+                          </InArgument>
+                        </upap:ItemArgument.FileName>
+                      </upap:ItemArgument>
+                    </ui:ReadPDFText.Item>
+                    <ui:ReadPDFText.Text>
+                      <OutArgument x:TypeArguments="x:String">
+                        <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_8">textoPdf</CSharpReference>
+                      </OutArgument>
+                    </ui:ReadPDFText.Text>
+                  </ui:ReadPDFText>
+                  <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="452,123" sap2010:WorkflowViewState.IdRef="WriteLine_1">
+                    <InArgument x:TypeArguments="x:String">
+                      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_13">"PDF lido: " + Path.GetFileName(arquivo) + " | Tam=" + textoPdf.Length</CSharpValue>
+                    </InArgument>
+                  </WriteLine>
+                  <ui:InvokeCode ContinueOnError="{x:Null}" Code="try&#xA;{&#xA;    string texto = textoPdf ?? &quot;&quot;;&#xA;&#xA;       // ===== APÓLICE (campo &quot;Apólice Nº :&quot; / Controle Interno / nº SUSEP) =====&#xA;    apolice = &quot;&quot;;&#xA;    var mApol = System.Text.RegularExpressions.Regex.Match(texto,&#xA;        @&quot;Ap[oó]lice\s*N[ºo°]?\s*:?\s*(\d{8,12})(?!\d)&quot;,&#xA;        System.Text.RegularExpressions.RegexOptions.IgnoreCase);&#xA;    if (!mApol.Success)&#xA;        mApol = System.Text.RegularExpressions.Regex.Match(texto,&#xA;            @&quot;Controle\s+Interno\s*:?\s*(\d{8,12})(?!\d)&quot;,&#xA;            System.Text.RegularExpressions.RegexOptions.IgnoreCase);&#xA;    if (!mApol.Success)&#xA;        mApol = System.Text.RegularExpressions.Regex.Match(texto,&#xA;            @&quot;Ap[oó]lice(?:\s+Susep)?\s*N?[ºo°]?\s*:?\s*\d{14}(\d{10})(?!\d)&quot;,&#xA;            System.Text.RegularExpressions.RegexOptions.IgnoreCase);&#xA;    if (mApol.Success)&#xA;        apolice = mApol.Groups[1].Value.Trim();&#xA;&#x9;&#xA;&#x9;    apoliceQuiver = apolice;&#xA;&#x9;&#xA;    // ===== ENDOSSO =====&#xA;    endosso = &quot;&quot;;&#xA;    var mEnd = System.Text.RegularExpressions.Regex.Match(texto,&#xA;        @&quot;Endosso\s*N[ºo°]?\s*:?\s*(\d+)&quot;,&#xA;        System.Text.RegularExpressions.RegexOptions.IgnoreCase);&#xA;    if (!mEnd.Success)&#xA;        mEnd = System.Text.RegularExpressions.Regex.Match(texto,&#xA;            @&quot;Endosso\s*:?\s*(\d+)&quot;,&#xA;            System.Text.RegularExpressions.RegexOptions.IgnoreCase);&#xA;    if (mEnd.Success)&#xA;        endosso = mEnd.Groups[1].Value.TrimStart('0');&#xA;    if (string.IsNullOrEmpty(endosso)) endosso = mEnd.Success ? mEnd.Groups[1].Value : &quot;&quot;;&#xA;&#xA;    // ===== VIGÊNCIA =====&#xA;    // &quot;Início da Vigência: 24:00 h do dia 01/10/2026&quot;&#xA;    // &quot;Fim da Vigência: 24:00 h do dia 02/10/2026&quot;&#xA;    vigenciaInicio = &quot;&quot;; vigenciaFim = &quot;&quot;;&#xA;    var mVi = System.Text.RegularExpressions.Regex.Match(texto,&#xA;        @&quot;In[ií]cio\s+da\s+Vig[eê]ncia\s*:?\s*(?:24:00\s*h\s+do\s+dia\s+)?(\d{2}/\d{2}/\d{4})&quot;,&#xA;        System.Text.RegularExpressions.RegexOptions.IgnoreCase);&#xA;    if (mVi.Success) vigenciaInicio = mVi.Groups[1].Value;&#xA;&#xA;    var mVf = System.Text.RegularExpressions.Regex.Match(texto,&#xA;        @&quot;Fim\s+da\s+Vig[eê]ncia\s*:?\s*(?:24:00\s*h\s+do\s+dia\s+)?(\d{2}/\d{2}/\d{4})&quot;,&#xA;        System.Text.RegularExpressions.RegexOptions.IgnoreCase);&#xA;    if (mVf.Success) vigenciaFim = mVf.Groups[1].Value;&#xA;&#xA;    // ===== EMISSÃO / PUBLICAÇÃO =====&#xA;    dataEmissao = &quot;&quot;;&#xA;    var mEm = System.Text.RegularExpressions.Regex.Match(texto,&#xA;        @&quot;Data\s+de\s+[Pp]ublica[cç][aã]o\s*:?\s*(\d{2}/\d{2}/\d{4})&quot;,&#xA;        System.Text.RegularExpressions.RegexOptions.IgnoreCase);&#xA;    if (!mEm.Success)&#xA;        mEm = System.Text.RegularExpressions.Regex.Match(texto,&#xA;            @&quot;S[aã]o\s+Paulo,?\s*(\d{1,2})\s+de\s+(Janeiro|Fevereiro|Mar[cç]o|Abril|Maio|Junho|Julho|Agosto|Setembro|Outubro|Novembro|Dezembro)\s+de\s+(\d{4})&quot;,&#xA;            System.Text.RegularExpressions.RegexOptions.IgnoreCase);&#xA;    if (mEm.Success &amp;&amp; mEm.Groups.Count &gt;= 2 &amp;&amp; mEm.Groups[1].Value.Contains(&quot;/&quot;))&#xA;        dataEmissao = mEm.Groups[1].Value;&#xA;    else if (mEm.Success &amp;&amp; mEm.Groups.Count &gt;= 4)&#xA;    {&#xA;        var meses = new System.Collections.Generic.Dictionary&lt;string, string&gt;(StringComparer.OrdinalIgnoreCase)&#xA;        {&#xA;            {&quot;Janeiro&quot;,&quot;01&quot;},{&quot;Fevereiro&quot;,&quot;02&quot;},{&quot;Março&quot;,&quot;03&quot;},{&quot;Marco&quot;,&quot;03&quot;},{&quot;Abril&quot;,&quot;04&quot;},&#xA;            {&quot;Maio&quot;,&quot;05&quot;},{&quot;Junho&quot;,&quot;06&quot;},{&quot;Julho&quot;,&quot;07&quot;},{&quot;Agosto&quot;,&quot;08&quot;},&#xA;            {&quot;Setembro&quot;,&quot;09&quot;},{&quot;Outubro&quot;,&quot;10&quot;},{&quot;Novembro&quot;,&quot;11&quot;},{&quot;Dezembro&quot;,&quot;12&quot;}&#xA;        };&#xA;        string me = meses.ContainsKey(mEm.Groups[2].Value) ? meses[mEm.Groups[2].Value] : &quot;01&quot;;&#xA;        dataEmissao = mEm.Groups[1].Value.PadLeft(2, '0') + &quot;/&quot; + me + &quot;/&quot; + mEm.Groups[3].Value;&#xA;    }&#xA;&#xA;       // ===== BLOCO &quot;Demonstrativo de Prêmio&quot; =====&#xA;    // Rótulos numa linha, valores na linha seguinte:&#xA;    // Importância Segurada | Prêmio Líquido | Taxa de Juros | IOF | Prêmio Total&#xA;    // R$ 10,00 | R$ 51,61 | R$ 0,00 | R$ 3,81 | R$ 55,42&#xA;    string blocoPremio = &quot;&quot;;&#xA;    var mBloco = System.Text.RegularExpressions.Regex.Match(texto,&#xA;        @&quot;Demonstrativo\s+de\s+Pr.mio(.*?)(?:Parcelamento\s+do\s+Pr.mio|$)&quot;,&#xA;        System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.Singleline);&#xA;    if (mBloco.Success) blocoPremio = mBloco.Groups[1].Value;&#xA;    var valoresBloco = new System.Collections.Generic.List&lt;string&gt;();&#xA;    foreach (System.Text.RegularExpressions.Match mv in System.Text.RegularExpressions.Regex.Matches(blocoPremio, @&quot;R\$\s*([\d.]+,\d{2})&quot;))&#xA;        valoresBloco.Add(mv.Groups[1].Value);&#xA;&#xA;    // ===== IMPORTÂNCIA SEGURADA =====&#xA;    valorTotalSeguradoDouble = 0;&#xA;    string isTxt = &quot;&quot;;&#xA;    var mIS = System.Text.RegularExpressions.Regex.Match(texto,&#xA;        @&quot;Import.ncia\s+Segurada\s*:?\s*R\$\s*([\d.]+,\d{2})&quot;,&#xA;        System.Text.RegularExpressions.RegexOptions.IgnoreCase);&#xA;    if (mIS.Success) isTxt = mIS.Groups[1].Value;&#xA;    else if (valoresBloco.Count &gt;= 1) isTxt = valoresBloco[0];&#xA;    if (!string.IsNullOrEmpty(isTxt))&#xA;        valorTotalSeguradoDouble = double.Parse(&#xA;            isTxt.Replace(&quot;.&quot;, &quot;&quot;).Replace(&quot;,&quot;, &quot;.&quot;),&#xA;            System.Globalization.CultureInfo.InvariantCulture);&#xA;&#xA;    // ===== PRÊMIO LÍQUIDO =====&#xA;    premioLiquido = &quot;&quot;;&#xA;    var mPrem = System.Text.RegularExpressions.Regex.Match(texto,&#xA;        @&quot;Pr.mio\s+L.quido\s*:?\s*R\$\s*([\d.]+,\d{2})&quot;,&#xA;        System.Text.RegularExpressions.RegexOptions.IgnoreCase);&#xA;    if (mPrem.Success) premioLiquido = mPrem.Groups[1].Value;&#xA;    else if (valoresBloco.Count &gt;= 2) premioLiquido = valoresBloco[1];&#xA;&#xA;    // ===== IOF (valor em R$, nunca a alíquota 7,38%) =====&#xA;    iof = &quot;&quot;;&#xA;    var mIof = System.Text.RegularExpressions.Regex.Match(texto,&#xA;        @&quot;\bIOF\s*(?:\(\s*[\d.,]+\s*%\s*\))?\s*:?\s*R\$\s*([\d.]+,\d{2})&quot;,&#xA;        System.Text.RegularExpressions.RegexOptions.IgnoreCase);&#xA;    if (mIof.Success) iof = mIof.Groups[1].Value;&#xA;    else if (valoresBloco.Count &gt;= 4) iof = valoresBloco[3];&#xA;&#xA;    premioLiquidoDouble = 0;&#xA;    if (!string.IsNullOrEmpty(premioLiquido))&#xA;        premioLiquidoDouble = double.Parse(&#xA;            premioLiquido.Replace(&quot;.&quot;, &quot;&quot;).Replace(&quot;,&quot;, &quot;.&quot;),&#xA;            System.Globalization.CultureInfo.InvariantCulture);&#xA;&#xA;    // ===== PARCELA + VENCIMENTO =====&#xA;    parcela = &quot;01&quot;;&#xA;    vencimento = &quot;&quot;;&#xA;    var mParc = System.Text.RegularExpressions.Regex.Match(texto,&#xA;        @&quot;\b1\s+R\$\s*([\d.]+,\d{2})\s+(\d{2}/\d{2}/\d{4})&quot;,&#xA;        System.Text.RegularExpressions.RegexOptions.IgnoreCase);&#xA;    if (mParc.Success)&#xA;    {&#xA;        parcela = &quot;01&quot;;&#xA;        vencimento = mParc.Groups[2].Value;&#xA;    }&#xA;    if (string.IsNullOrEmpty(vencimento))&#xA;    {&#xA;        var mVenc = System.Text.RegularExpressions.Regex.Match(texto,&#xA;            @&quot;VENC\.?\s*(\d{2}/\d{2}/\d{4})&quot;,&#xA;            System.Text.RegularExpressions.RegexOptions.IgnoreCase);&#xA;        if (mVenc.Success) vencimento = mVenc.Groups[1].Value;&#xA;    }&#xA;&#xA;    // ===== RAMO / MODAL =====&#xA;    ramoPrincipal = &quot;&quot;;&#xA;    modal = &quot;Rodoviário&quot;;&#xA;    if (System.Text.RegularExpressions.Regex.IsMatch(texto, @&quot;RC-?DC|RC\s*DESVIO|55\s*-\s*RC-DC&quot;, System.Text.RegularExpressions.RegexOptions.IgnoreCase))&#xA;    {&#xA;        ramoPrincipal = &quot;RC-DC&quot;;&#xA;        modal = &quot;Rodoviário&quot;;&#xA;    }&#xA;    else if (System.Text.RegularExpressions.Regex.IsMatch(texto, @&quot;RCTR|RCT\s*RODOVI|TRANSPORTADOR\s+RODOVI|54\s*-\s*RC\s*TRANSPORTADOR&quot;, System.Text.RegularExpressions.RegexOptions.IgnoreCase))&#xA;    {&#xA;        ramoPrincipal = &quot;RCTR-C&quot;;&#xA;        modal = &quot;Rodoviário&quot;;&#xA;    }&#xA;}&#xA;catch { }" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="452,403" sap2010:WorkflowViewState.IdRef="InvokeCode_1" Language="CSharp">
+                    <ui:InvokeCode.Arguments>
+                      <InArgument x:TypeArguments="x:String" x:Key="textoPdf">
+                        <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_14">textoPdf</CSharpValue>
+                      </InArgument>
+                      <InOutArgument x:TypeArguments="x:String" x:Key="apolice">
+                        <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_9">apolice</CSharpReference>
+                      </InOutArgument>
+                      <InOutArgument x:TypeArguments="x:String" x:Key="apoliceQuiver">
+                        <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_10">apoliceQuiver</CSharpReference>
+                      </InOutArgument>
+                      <InOutArgument x:TypeArguments="x:String" x:Key="endosso">
+                        <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_11">endosso</CSharpReference>
+                      </InOutArgument>
+                      <InOutArgument x:TypeArguments="x:String" x:Key="vigenciaInicio">
+                        <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_12">vigenciaInicio</CSharpReference>
+                      </InOutArgument>
+                      <InOutArgument x:TypeArguments="x:String" x:Key="vigenciaFim">
+                        <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_13">vigenciaFim</CSharpReference>
+                      </InOutArgument>
+                      <InOutArgument x:TypeArguments="x:String" x:Key="dataEmissao">
+                        <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_14">dataEmissao</CSharpReference>
+                      </InOutArgument>
+                      <InOutArgument x:TypeArguments="x:String" x:Key="parcela">
+                        <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_15">parcela</CSharpReference>
+                      </InOutArgument>
+                      <InOutArgument x:TypeArguments="x:String" x:Key="vencimento">
+                        <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_16">vencimento</CSharpReference>
+                      </InOutArgument>
+                      <InOutArgument x:TypeArguments="x:String" x:Key="premioLiquido">
+                        <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_17">premioLiquido</CSharpReference>
+                      </InOutArgument>
+                      <InOutArgument x:TypeArguments="x:String" x:Key="iof">
+                        <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_18">iof</CSharpReference>
+                      </InOutArgument>
+                      <InOutArgument x:TypeArguments="x:Double" x:Key="premioLiquidoDouble">
+                        <CSharpReference x:TypeArguments="x:Double" sap2010:WorkflowViewState.IdRef="CSharpReference`1_19">premioLiquidoDouble</CSharpReference>
+                      </InOutArgument>
+                      <InOutArgument x:TypeArguments="x:Double" x:Key="valorTotalSeguradoDouble">
+                        <CSharpReference x:TypeArguments="x:Double" sap2010:WorkflowViewState.IdRef="CSharpReference`1_20">valorTotalSeguradoDouble</CSharpReference>
+                      </InOutArgument>
+                      <InOutArgument x:TypeArguments="x:String" x:Key="modal">
+                        <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_21">modal</CSharpReference>
+                      </InOutArgument>
+                      <InOutArgument x:TypeArguments="x:String" x:Key="ramoPrincipal">
+                        <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_22">ramoPrincipal</CSharpReference>
+                      </InOutArgument>
+                    </ui:InvokeCode.Arguments>
+                  </ui:InvokeCode>
+                  <Assign sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_26">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">
+                        <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_26">debug</CSharpReference>
+                      </OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String">
+                        <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_23" xml:space="preserve">"DEBUG Fairfax | Tam=" + (textoPdf ?? "").Length
++ " | Apolice=[" + (apolice ?? "") + "]"
++ " | Endosso=[" + (endosso ?? "") + "]"
++ " | Vig=[" + (vigenciaInicio ?? "") + " a " + (vigenciaFim ?? "") + "]"</CSharpValue>
+                      </InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="452,123" sap2010:WorkflowViewState.IdRef="WriteLine_2">
+                    <InArgument x:TypeArguments="x:String">
+                      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_25">debug</CSharpValue>
+                    </InArgument>
+                  </WriteLine>
+                  <If sap:VirtualizedContainerService.HintSize="452,964" sap2010:WorkflowViewState.IdRef="If_2">
+                    <If.Condition>
+                      <InArgument x:TypeArguments="x:Boolean">
+                        <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_24" xml:space="preserve">string.IsNullOrEmpty(apolice) || string.IsNullOrEmpty(endosso) ||
+string.IsNullOrEmpty(vigenciaInicio) || string.IsNullOrEmpty(vigenciaFim)</CSharpValue>
+                      </InArgument>
+                    </If.Condition>
+                    <If.Then>
+                      <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,576" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <Assign sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_8">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:Boolean">
+                              <CSharpReference x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpReference`1_23">sucesso</CSharpReference>
+                            </OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:Boolean">
+                              <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_16">false</CSharpValue>
+                            </InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <uasa:AppendItemToList x:TypeArguments="x:String" ItemIndex="{x:Null}" DisplayName="Append Item to List" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="AppendItemToList`1_2" ItemToAppend="Campos obrigatórios não extraídos (Fairfax)">
+                          <uasa:AppendItemToList.List>
+                            <InArgument x:TypeArguments="scg:IList(x:String)">
+                              <CSharpValue x:TypeArguments="scg:IList(x:String)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_17">erros</CSharpValue>
+                            </InArgument>
+                          </uasa:AppendItemToList.List>
+                        </uasa:AppendItemToList>
+                        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Error">
+                          <ui:LogMessage.Message>
+                            <InArgument x:TypeArguments="x:Object">
+                              <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_21">"Campos obrigatórios não extraídos Fairfax | Apolice=" + apolice + " | Endosso=" + endosso + " | VigInicio=" + vigenciaInicio + " | VigFim=" + vigenciaFim + " | PremioLiquido=" + premioLiquidoDouble + " | IOF=" + iof</CSharpValue>
+                            </InArgument>
+                          </ui:LogMessage.Message>
+                        </ui:LogMessage>
+                      </Sequence>
+                    </If.Then>
+                    <If.Else>
+                      <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,226" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <Assign sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_9">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)">
+                              <CSharpReference x:TypeArguments="scg:Dictionary(x:String, x:Object)" sap2010:WorkflowViewState.IdRef="CSharpReference`1_24">dadosKit</CSharpReference>
+                            </OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)">
+                              <CSharpValue x:TypeArguments="scg:Dictionary(x:String, x:Object)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_20" xml:space="preserve">new Dictionary&lt;string, object&gt;
+{
+    {"Seguradora", "FAIRFAX"},
+    {"Apolice", apolice},
+    {"ApoliceQuiver", apoliceQuiver},
+    {"Endosso", endosso},
+    {"VigenciaInicio", vigenciaInicio},
+    {"VigenciaFim", vigenciaFim},
+    {"Emissao", dataEmissao ?? ""},
+    {"Parcela", parcela},
+    {"Vencimento", vencimento ?? ""},
+    {"PremioLiquido", premioLiquidoDouble},
+    {"IOF", iof ?? ""},
+    {"ValorTotalSegurado", valorTotalSeguradoDouble},
+    {"ImportanciaSegurada", valorTotalSeguradoDouble},
+    {"Modal", modal},
+    {"Ramo", ramoPrincipal}
+}</CSharpValue>
+                            </InArgument>
+                          </Assign.Value>
+                        </Assign>
+                      </Sequence>
+                    </If.Else>
+                  </If>
+                </Sequence>
+              </ActivityAction>
+            </ui:ForEach.Body>
+            <ui:ForEach.Values>
+              <InArgument x:TypeArguments="sc:IEnumerable">
+                <CSharpValue x:TypeArguments="sc:IEnumerable" sap2010:WorkflowViewState.IdRef="CSharpValue`1_10">listaArquivos</CSharpValue>
+              </InArgument>
+            </ui:ForEach.Values>
+          </ui:ForEach>
+        </Sequence>
+      </If.Else>
+    </If>
+  </Sequence>
+</Activity>
